@@ -394,7 +394,6 @@ function makeCalendar_() {
     }
   };
 }
-
 /*
  * 鼠牛虎兔龍蛇歡樂營報課系統 — 核心邏輯（唯一一份）
  * 純函式：沒有瀏覽器、也沒有 Apps Script 相依。gas/Core.gs 是這個檔案的逐字複本。
@@ -1539,7 +1538,6 @@ var CoopCore = (function () {
   };
 })();
 if (typeof module !== 'undefined') module.exports = CoopCore;
-
 /*
  * 手機推播用的簽章（Web Push VAPID，RFC 8292）：純 JavaScript 的 P-256／ES256。
  * 不依賴瀏覽器、Node 或 Apps Script。gas/PushSign.gs 是這個檔案的逐字複本。
@@ -1669,4 +1667,3 @@ var PushSign = (function () {
   return { keypair: keypair, vapid: vapid, origin: origin };
 })();
 if (typeof module !== 'undefined') module.exports = PushSign;
-

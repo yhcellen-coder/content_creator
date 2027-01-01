@@ -75,7 +75,7 @@ dialog.tt.tt::backdrop{background:var(--ink)}
 .tt-foot .s{line-height:1.3;white-space:nowrap}.tt-foot .s span{display:block;font-size:12.5px;color:var(--soft);font-weight:700}.tt-foot .s b{font-size:18px;font-weight:900}
 .tt em{font-style:normal}
 .tt-b{display:flex;align-items:center;justify-content:center;min-height:43px;padding:4px 12px;border:var(--edge);border-radius:15px;background:var(--go);box-shadow:0 4px 0 var(--ink);font-size:15.5px;font-weight:800;line-height:1.3;white-space:nowrap;transition:transform 90ms,box-shadow 90ms,background-color .2s}
-.tt-b.q{background:var(--sheet)}.tt-b.x{background:var(--sheet);color:var(--clay)}.tt-b.ok{background:var(--grass)}
+.tt-b.q{background:var(--sheet)}.tt-b.warn{background:var(--sheet);color:var(--clay)}.tt-b.ok{background:var(--grass)}
 .tt-b.gone{visibility:hidden}
 .tt-b.down{transform:translateY(3px);box-shadow:0 1px 0 var(--ink);background:var(--honey)}
 .tt-pic{display:block;width:100%;height:auto;border:var(--edge);border-radius:18px;background:var(--sky)}
@@ -262,7 +262,7 @@ dialog.tt.tt.still,.tt.still *,.tt.still *::before,.tt.still *::after{animation:
       { who: 'dragon', bg: 'tiger', ground: 'grass', cap: ['加進行事曆，', '要取消就', '通知團長'], ms: 10400,
         html: '<div class="tt-v">' + TOP + '<div class="tt-roll">' + pic('wood') + TITLE + '<p class="so">' + WHEN + '</p></div></div>' +
           '<div class="tt-v slide" data-k="list"><div class="tt-bar"><span style="font-size:18px">我的報名</span></div><div class="tt-roll"><div class="tt-card" style="gap:9px;padding-bottom:16px"><span class="tt-tag">已錄取，已付款</span>' + TITLE + '<p class="so">' + WHEN + '，2 大 2 小</p>' +
-            '<div class="tt-b q" data-k="gcal">加入 Google 行事曆</div><p class="so" style="margin-top:4px;color:var(--ink)" data-k="ask">錄取後要取消，請通知團長</p><div class="tt-b x" data-k="cancel">通知團長要取消</div></div></div></div>' +
+            '<div class="tt-b q" data-k="gcal">加入 Google 行事曆</div><p class="so" style="margin-top:4px;color:var(--ink)" data-k="ask">錄取後要取消，請通知團長</p><div class="tt-b warn" data-k="cancel">通知團長要取消</div></div></div></div>' +
           '<div class="tt-v slide tt-calv" data-k="cal"><div class="tt-bar" style="background:var(--sheet)"><span style="font-size:18px">我的行事曆</span></div><div class="tt-roll" style="gap:8px"><h3 class="t">3月</h3>' + cal('g') + '<div class="tt-ev" data-k="ev">森林裡的一天<span>上課日 3月20日 10:00</span></div></div></div>',
         steps: [
           [600, function (c) { c.move('mine'); }], [1400, function (c) { c.tap('mine', function () { c.on('list'); }); }],
