@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鼠牛虎兔龍蛇歡樂營</title>
+<meta name="claude:search" content="鼠牛虎兔龍蛇歡樂營報課系統：家長看課程、選幾大幾小報名、查看錄取與付款、自行取消；另有團長後台可上架課程、確認錄取、寄付款通知、下載名單。奶油底、咖啡粗線、大鵝與鼠牛虎兔動物的歡樂手機報名頁，附教學動畫。">
+<meta name="description" content="看最近的共學課程，選好大人小孩人數就能報名。">
+<meta name="theme-color" content="#f8df52">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icons/app-192.png">
+<link rel="apple-touch-icon" href="icons/app-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="歡樂營">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--gut:20px;--bar:0px}
+body{min-height:100vh;min-height:100dvh;overflow-wrap:anywhere;line-break:strict}
+body:has(dialog[open]){overflow:hidden}
+ul{list-style:none;margin:0;padding:0}
+dl,dd{margin:0}
+a{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.nb{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--gut);top:-80px;z-index:20;background:var(--sheet);padding:10px 16px}
+.skip:focus{top:8px}
+main:focus,h1:focus,h2:focus{outline:none}
+.textlink{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--leaf);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.textlink:hover{color:var(--leaf-deep);text-decoration-thickness:2px}
+
+/* 示範提示 */
+.demo{background:var(--sun);border-bottom:var(--edge);color:var(--honey-ink);padding:0 var(--gut);font-size:14px;line-height:1.5;text-align:center}
+.demo a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:800}
+
+/* 頂端 */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sky);padding:8px var(--gut);padding-top:max(8px,env(safe-area-inset-top))}
+.name{display:flex;align-items:center;min-height:44px;min-width:0;color:var(--ink);text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.04em}
+.name span{margin-left:.2em}
+body.home .name{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+.mast nav{display:flex;gap:4px;margin-left:auto}
+.mast nav a,.mast nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--ink);white-space:nowrap;text-decoration:none;font-weight:800}
+.mast nav a:hover,.mast nav button:hover,.mast nav a[aria-current]{background:#fff}
+body:not(.home) #tutBtn{display:none}
+main{display:block;max-width:1200px;margin:0 auto;padding:0 var(--gut) var(--s5)}
+
+/* 招牌：四隻動物舉著自己的字，旁邊是歡樂營 logo（原圖） */
+.hero{position:relative;margin:0 calc(50% - 50vw);margin-top:-1px;background:var(--sky);overflow:hidden;padding:4px 14px 18px;border-bottom:var(--edge)}
+.hero::after{content:"";position:absolute;left:-14%;right:-14%;bottom:-82px;height:150px;border-radius:50%;background:var(--grass);border:var(--edge)}
+.cloud{position:absolute;width:84px;height:26px;border-radius:99px;background:#fff;animation:drift 9s ease-in-out infinite alternate}
+.cloud::before{content:"";position:absolute;left:20px;bottom:8px;width:40px;height:36px;border-radius:50%;background:#fff}
+.cloud.a{left:36%;top:14px;transform:scale(.7)}.cloud.b{right:-22px;top:20px;transform:scale(.8);animation-delay:-4s}
+@keyframes drift{to{translate:22px 0}}
+.sign{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px;align-items:center;width:min(100%,380px);margin:0 auto}
+.four{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 2px}
+.four>span{position:relative;display:block}
+.four .zoo{width:96%;margin:0 auto -12px;cursor:pointer;pointer-events:auto}
+.zoo.hop{animation:hop .6s var(--ease)}
+@keyframes hop{40%{transform:translateY(-22px) rotate(-5deg)}}
+.tile{position:relative;display:grid;place-items:center;width:64%;aspect-ratio:1;margin:0 auto;border:var(--edge);border-radius:12px;font-weight:900;font-size:25px;line-height:1;letter-spacing:0}
+.four>span:nth-child(1) .tile{rotate:-4deg;background:#fff}
+.four>span:nth-child(2) .tile{rotate:4deg;background:var(--sun)}
+.four>span:nth-child(3) .tile{rotate:3deg;background:#f5ab5c}
+.four>span:nth-child(4) .tile{rotate:-4deg;background:var(--pink)}
+.four>span:nth-child(5) .tile{rotate:3deg;background:#9fdca6}
+.four>span:nth-child(6) .tile{rotate:-3deg;background:#cbb8ee}
+.logo{width:100%;height:auto}
+.plainname{position:relative;z-index:1;text-align:center;font-weight:900;font-size:30px;line-height:1.3;margin-top:8px}
+
+/* 照片；沒有照片就是動物拿著日期 */
+.pic{display:block;position:relative;overflow:hidden;background:var(--k,var(--wash));container-type:size;color:var(--ink);text-decoration:none;border:var(--edge);border-radius:26px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bigdate{position:absolute;inset:0;font-weight:900;line-height:1.05;letter-spacing:0;white-space:nowrap}
+.bigdate b{position:absolute;left:22px;top:50%;transform:translateY(-50%);font-weight:900;font-size:min(19cqw,34cqh)}
+.bigdate em{display:table;font-style:normal;font-size:max(14px,.26em);line-height:1;letter-spacing:.06em;margin-bottom:.5em;padding:.45em .8em;border:var(--edge);border-radius:99px;background:#fff}
+.bigdate i{display:block;font-style:normal;font-weight:800;font-size:.42em;margin-top:.3em}
+.bigdate .zoo{position:absolute;right:16px;bottom:-3px;width:min(44cqw,72cqh)}
+.rat{--k:var(--rat)}.ox{--k:var(--ox)}.tiger{--k:var(--tiger)}.rabbit{--k:var(--rabbit)}.dragon{--k:var(--dragon)}.snake{--k:var(--snake)}
+.withpal{position:relative}
+.withpal>.zoo{position:absolute;right:14px;bottom:0;margin-bottom:1px;width:92px;z-index:1}
+
+/* 首頁：最近一堂 */
+.lead{margin-top:22px}
+.lead .pic{aspect-ratio:16/10}
+.lead .txt{padding-top:16px}
+.lead h1{font-size:31px}
+.lead h1 a,.item h2 a{color:inherit;text-decoration:none}
+.lead h1 a:hover,.item h2 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.when{font-weight:800;line-height:1.7}
+.tag{display:inline-block;margin-right:8px;padding:0 9px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-size:13px;line-height:22px;letter-spacing:.04em;vertical-align:2px}
+.lead .when{margin-top:6px;font-size:18px}
+.facts{color:var(--soft);line-height:1.75}
+.lead .acts{display:flex;align-items:center;gap:20px;margin-top:16px}
+.lead .acts .btn{flex:1}
+.lead .sum{margin-top:2px;max-width:30em}
+.left{color:var(--clay);font-weight:800}
+
+/* 首頁：接下來的課，一堂一隻動物 */
+.more{display:grid;gap:26px;margin-top:var(--s5)}
+.item{background:var(--k);border:var(--edge);border-radius:30px;box-shadow:0 5px 0 var(--ink);overflow:hidden;transition:transform 250ms var(--ease)}
+.item:hover{transform:rotate(-.6deg) translateY(-3px)}
+.item:nth-child(even):hover{transform:rotate(.6deg) translateY(-3px)}
+.item .pic{aspect-ratio:16/10;border:0;border-radius:0}
+.item .pic:has(img){border-bottom:var(--edge)}
+.item:nth-child(even) .withpal>.zoo{right:auto;left:16px}
+.item .txt{position:relative;z-index:2;background:var(--k);padding:16px 22px 22px}
+.item h2{font-size:25px}
+.item .when{margin-top:2px}
+.item .facts{color:var(--ink)}
+.item .left{color:#8e1f2a}
+
+/* 課程頁 */
+.back{margin:8px 0 4px}
+.course .pic{aspect-ratio:16/11}
+.course h1{font-size:31px;margin-top:26px}
+.course .sum{margin-top:10px;color:var(--soft);font-size:17px}
+.info{display:grid;gap:14px;margin-top:28px}
+.info div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px}
+.info dt{color:var(--soft)}
+.info dd{font-weight:500}
+.info dd small{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.7}
+.desc{margin-top:36px;max-width:34em}
+.desc h2{font-size:22px;margin-bottom:10px}
+.desc p{text-wrap:pretty;white-space:pre-line;line-height:1.95}
+.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--sheet);border-top:var(--edge);padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom))}
+.bar>div{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fees{display:grid;flex:none;white-space:nowrap;line-height:1.6;min-width:0}
+.fees b{font-weight:700;font-size:18px}
+.bar .btn{flex:0 1 190px;white-space:nowrap}
+
+.getapp{display:grid;gap:12px;max-width:520px;margin:0 auto 32px;padding:22px 20px 26px;border:var(--edge);border-radius:26px;background:var(--rat);text-align:center}
+.getapp h2{font-size:24px}.getapp p{margin-bottom:4px;line-height:1.6}
+@media (max-width:560px){.getapp{margin-inline:var(--gut)}}
+@media (min-width:480px){.getapp{grid-template-columns:1fr 1fr}.getapp h2,.getapp p{grid-column:1/-1}}
+.copy{padding:0 var(--gut) calc(22px + var(--bar) + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:13px;line-height:1.6}
+body:not(.home) .getapp{display:none}
+/* 狀態畫面 */
+.state{padding:var(--s4) 0;max-width:26em;margin:0 auto;text-align:center}
+.state>.zoo{width:170px;margin:0 auto;}
+.state h1{margin-top:22px}
+.state h1{font-size:28px}
+.state p{margin:10px 0 24px;color:var(--soft)}
+.skel .troupe{width:min(100%,340px);margin:40px auto 0}.skel .troupe .zoo{animation:bounce .5s ease-in-out infinite alternate}.skel .troupe .zoo:nth-child(even){animation-delay:-.5s}
+.skel p{text-align:center;font-weight:800}
+.skel p{margin-top:18px;color:var(--soft)}
+@keyframes bounce{to{transform:translateY(-16px)}}
+
+/* 我的報名 */
+.mine h1{font-size:30px;margin:14px 0 22px}
+.mine .list{display:grid;gap:20px}
+.reg{background:var(--sheet);border:var(--edge);background:linear-gradient(var(--k) 0 14px,var(--ink) 14px 17px,var(--sheet) 17px);border-radius:26px;padding:34px 20px 22px;max-width:720px}
+.reg.off{background:transparent;padding-top:22px;border:3px dashed #b9a88c}
+.reg h2{font-size:23px}
+.reg h2 a{color:inherit;text-decoration-thickness:1px;text-decoration-color:var(--line)}
+.status{font-weight:700;color:var(--leaf);margin-bottom:4px}
+.status.wait{color:var(--honey-ink)} .status.no{color:var(--clay)} .status.gone{color:var(--soft)}
+.reg .when{margin-top:4px}
+.reg .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.reg .acts .btn{flex:1 1 150px}
+.reg .pay,.reg .sumup,.reg .until,.reg .plain{margin-top:18px}
+.toast{min-height:0}
+.toast:not(:empty){margin-bottom:20px;padding:12px 16px;border-radius:var(--r);background:var(--grass);border:var(--edge);max-width:720px}
+
+.bell{display:grid;gap:12px;max-width:720px;padding:16px 18px;border:var(--edge);border-radius:22px;background:var(--ox);text-align:center;font-weight:700;line-height:1.7}
+.mine .bell{margin-bottom:20px}
+/* 費用、付款、取消日 */
+.until{padding:13px 16px;border:var(--edge);border-radius:var(--r);background:var(--honey);color:var(--honey-ink);font-weight:500;line-height:1.7;text-align:center;text-wrap:balance}
+.until small{display:block;font-size:14px;font-weight:500}
+.sumup .row{display:flex;justify-content:space-between;gap:16px;line-height:1.9}
+.sumup .row dt{color:var(--soft)}
+.sumup .total{align-items:baseline;margin-top:6px}
+.sumup .total dt{color:var(--ink);font-weight:500}
+.sumup .total dd{font-weight:700;font-size:24px;line-height:1.3}
+.pay{padding:18px;border:var(--edge);border-radius:22px;background:var(--rat)}
+.pay h3{font-size:19px;margin-bottom:8px}
+.pay .payby{margin-bottom:10px;padding:8px 14px;border:var(--edge);border-radius:14px;background:var(--sun);font-weight:800;text-align:center;line-height:1.6}
+.pay .bank{line-height:1.75}
+.pay .acct{font-size:22px;font-weight:700;line-height:1.5;letter-spacing:.04em;user-select:all;-webkit-user-select:all}
+.pay .btns{display:grid;gap:10px;margin-top:14px}
+.pay .btn.quiet{background:var(--sheet)} .pay .btn.quiet:hover{background:var(--paper)}
+.pay figure{margin:18px 0 0;text-align:center}
+.pay figure img{width:190px;height:190px;object-fit:contain;margin:0 auto 8px;background:var(--sheet);padding:10px;border-radius:var(--r)}
+.pay figcaption,.pay .note{color:var(--soft);font-size:14px;line-height:1.75}
+.pay .note{margin-top:12px;white-space:pre-line}
+
+/* 彈窗：手機貼底，桌機置中 */
+dialog{width:100%;max-width:none;max-height:92vh;max-height:92dvh;margin:auto 0 0;padding:0;border:var(--edge);border-bottom:0;border-radius:28px 28px 0 0;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:var(--ink);opacity:.5}
+dialog[open]{animation:rise 280ms var(--ease)}
+@keyframes rise{from{transform:translateY(36px);opacity:0}}
+.sheet{padding:0 var(--gut) calc(24px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 calc(var(--gut) * -1);padding:12px 8px 8px var(--gut);background:var(--paper)}
+.top h2{font-size:25px}
+.x{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none}
+.x:hover{background:var(--wash)}
+.about{line-height:1.75}
+.about b{display:block;font-weight:500}
+.about span{color:var(--soft)}
+form{display:grid;gap:20px}
+.steps{display:grid;margin-top:16px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.step .lab{line-height:1.6}
+.step .lab b{display:block;font-weight:500;font-size:18px}
+.step .lab span{color:var(--soft);font-size:14px}
+.ctl{display:flex;align-items:center;gap:4px}
+.ctl button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:var(--edge);border-radius:50%;background:var(--go);color:var(--ink);box-shadow:0 3px 0 var(--ink);transition:transform 90ms,box-shadow 90ms}
+.ctl button:hover{background:var(--go-hover)}
+.ctl button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--go-deep)}
+.ctl button[aria-disabled=true]{color:#8d7c69;border-color:#b9a88c;background:var(--paper);box-shadow:none;cursor:default}
+.ctl [role=spinbutton]{width:52px;height:52px;display:grid;place-items:center;font-size:26px;font-weight:700;line-height:1;border-radius:var(--r)}
+/* 這次誰要來：大人是大動物，小孩是小動物 */
+.crew{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:2px 4px;min-height:92px;margin-top:6px;padding:12px 12px 0;border-radius:22px;background:linear-gradient(var(--grass),var(--grass)) bottom/100% 14px no-repeat var(--sky);border:var(--edge);overflow:hidden}
+.crew .zoo{width:60px}.crew .zoo.kid{width:38px}
+.crew .new{animation:popin .45s var(--ease)}
+@keyframes popin{from{transform:translateY(50px) scale(.5)}}
+.crew p{align-self:center;font-weight:800;padding-bottom:12px}
+/* 慶祝 */
+.party{position:relative;margin:0 calc(var(--gut) * -1);padding:30px var(--gut) 0;background:var(--sky);border-block:var(--edge);overflow:hidden}
+.party .troupe{position:relative;z-index:1;width:min(100%,350px);margin:0 auto}
+.party .troupe .zoo{animation:jump .62s cubic-bezier(.3,0,.5,1) 5 alternate}
+.party .troupe .zoo:nth-child(2){animation-delay:.12s}.party .troupe .zoo:nth-child(3){animation-delay:.24s}.party .troupe .zoo:nth-child(4){animation-delay:.36s}
+@keyframes jump{from{transform:none}to{transform:translateY(-24px)}}
+.party i{position:absolute;top:-16px;width:11px;height:16px;border-radius:4px;animation:fall 2.6s linear 2 both}
+@keyframes fall{to{transform:translateY(240px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.party i{display:none}}
+.opt{color:var(--soft);font-weight:400;font-size:14px}
+.send{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 calc(var(--gut) * -1) calc((24px + env(safe-area-inset-bottom)) * -1);padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:var(--sheet);border-top:var(--edge)}
+.send .sum{line-height:1.35;flex:none;white-space:nowrap}
+.send .sum span{display:block;color:var(--soft);font-size:14px}
+.send .sum b{font-size:25px;white-space:nowrap}
+.send .btn{flex:0 1 190px;white-space:nowrap}
+.formerr{padding:12px 16px;border-radius:var(--r);background:var(--clay-wash);color:var(--clay);line-height:1.75}
+.done{display:grid;gap:20px;padding-top:20px}
+.info dd,.done p,.ask p,.formerr,.state p{text-wrap:balance}
+.done .say{line-height:1.8}
+.done .total{margin-top:10px}
+.done .total dt{font-size:18px}
+.done .total dd{font-size:46px;line-height:1.15;letter-spacing:0}
+.done .total dd small{font-size:20px;font-weight:500;margin-left:.2em}
+.done .acts,.ask .acts{display:grid;gap:10px}
+.ask p{margin:4px 0 22px;color:var(--soft)}
+.ask .formerr{margin:0 0 18px;color:var(--clay)}
+
+@media (max-width:350px){
+  :root{--gut:16px}
+  .lead .acts{gap:14px} .ctl button,.ctl [role=spinbutton]{width:48px;height:48px}
+  .lead h1,.course h1{font-size:28px}
+  .bar .btn,.send .btn{padding-inline:14px}
+  .mast nav a,.mast nav button{padding:0 9px}
+}
+@media (min-width:640px){
+  :root{--gut:36px}
+  dialog{width:min(520px,calc(100vw - 48px));margin:auto;border:var(--edge);border-radius:28px}
+  .sheet{--gut:30px}
+  .lead .acts .btn{flex:0 1 220px}
+  .course .pic{max-height:62vh;width:100%}
+  .sign{width:min(100%,1040px);grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:24px}
+  .four{grid-template-columns:repeat(6,1fr);gap:8px;align-self:end}.tile{width:66%;font-size:clamp(30px,4.6vw,52px);border-radius:18px}
+  .hero{padding:0 var(--gut) 30px}.hero::after{bottom:-110px;height:210px}
+  .cloud.a{left:4%;top:50px;transform:none}.cloud.b{right:4%;top:80px;transform:none}
+  .more{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){
+  :root{--gut:48px}
+  .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:48px;align-items:center;margin-top:44px}
+  .lead .pic{aspect-ratio:3/2}
+  .lead .txt{padding:0}
+  .lead h1{font-size:46px}
+  .lead .when{margin-top:14px;font-size:21px}
+  .lead .acts{flex-wrap:wrap;margin-top:26px}
+  .withpal>.zoo{width:132px;right:26px}
+  .more{grid-template-columns:repeat(12,minmax(0,1fr));gap:34px;margin-top:72px}
+  .item{grid-column:span 7}.item:nth-child(4n+2),.item:nth-child(4n+3){grid-column:span 5}
+  .item{display:flex;flex-direction:column}.item .pic{height:310px;aspect-ratio:auto}.item .txt{flex:1}
+  .item:last-child:nth-child(odd){grid-column:1/-1}
+  .item h2{font-size:29px}.item .txt{padding:20px 30px 28px}
+  .course .body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:56px;align-items:start}
+  .course .pic{aspect-ratio:4/3;max-height:none}
+  .course h1{font-size:42px;margin-top:0}
+  .bar>div{max-width:1104px;margin:0 auto}
+  .fees{display:flex;gap:28px;align-items:baseline}
+  .bar .btn{flex-basis:220px}
+  .mine h1{font-size:40px;margin:8px 0 28px}
+  .reg{padding:42px 30px 28px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">跳到主要內容</a>
+<p class="demo" id="demo" hidden>示範畫面，資料不會真的送出　<a href="admin.html">看團長後台</a></p>
+<header class="mast">
+  <a class="name" href="#/" id="name" aria-label="鼠牛虎兔龍蛇歡樂營，回課程列表"><b>鼠牛虎兔龍蛇</b><span>歡樂營</span></a>
+  <nav aria-label="主要"><button type="button" id="tutBtn" hidden>看教學</button><a href="#/mine" id="navMine">我的報名</a></nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<dialog id="dlgForm" aria-labelledby="formTitle"></dialog>
+<dialog id="dlgDone" aria-labelledby="doneTitle"></dialog>
+<dialog id="dlgAsk" aria-labelledby="askTitle"></dialog>
+<section class="getapp" data-install-box hidden></section>
+<footer class="copy">© 好柿發生</footer>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+<noscript><p style="padding:20px">請開啟瀏覽器的 JavaScript，才能看課程與報名。</p></noscript>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="api.js"></script>
+<script src="zoo.js"></script>
+<script src="tutorial.js"></script>
+<script src="install.js"></script>
+<script src="push.js"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var main = $('main');
+
+/* ---------- 小工具：只用 textContent 建畫面，不拼 HTML ---------- */
+function h(tag, props){
+  var el = document.createElement(tag), p = props || {};
+  Object.keys(p).forEach(function(k){
+    var v = p[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.slice(0,2) === 'on') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  });
+  add(el, [].slice.call(arguments, 2));
+  return el;
+}
+function add(el, kids){
+  kids.forEach(function(c){
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) add(el, c);
+    else el.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+  });
+}
+function show(el){ el.textContent = ''; add(el, [].slice.call(arguments, 1)); }
+function icon(d){
+  var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns,'svg'), p = document.createElementNS(ns,'path');
+  s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('width','22'); s.setAttribute('height','22'); s.setAttribute('aria-hidden','true');
+  p.setAttribute('d', d); p.setAttribute('fill','none'); p.setAttribute('stroke','currentColor'); p.setAttribute('stroke-width','2'); p.setAttribute('stroke-linecap','round');
+  s.appendChild(p); return s;
+}
+function say(msg){ $('live').textContent = ''; setTimeout(function(){ $('live').textContent = msg; }, 60); }
+
+/* ---------- 日期與金額，固定台北時間 ---------- */
+var WEEK = '日一二三四五六';
+function tpe(iso){
+  var t = new Date(iso).getTime(); if (isNaN(t)) return null;
+  var d = new Date(t + 288e5);
+  return { m:d.getUTCMonth()+1, d:d.getUTCDate(), w:WEEK.charAt(d.getUTCDay()), h:d.getUTCHours(), i:d.getUTCMinutes(), key:d.toISOString().slice(0,10) };
+}
+function dayText(x){ return x ? x.m + '月' + x.d + '日（週' + x.w + '）' : ''; }
+function clock(x){ return (x.h < 12 ? '上午' : '下午') + (x.h % 12 || 12) + ':' + ('0' + x.i).slice(-2); }
+function startText(c){ var x = tpe(c.startAt); return x ? dayText(x) + clock(x) : ''; }
+function dateOnly(s){ return dayText(tpe(s + 'T12:00:00+08:00')); }
+function today(){ return tpe(new Date().toISOString()).key; }
+/* 讓「日期」與「時刻」各自不被拆行 */
+function whenEl(c){
+  var x = tpe(c.startAt); if (!x) return null;
+  return h('p', {class:'when num'}, h('span',{class:'tag',text:'上課'}), h('span',{class:'nb',text:dayText(x)}), h('wbr'), h('span',{class:'nb',text:clock(x)}));
+}
+function money(n){ return Number(n || 0).toLocaleString('en-US') + ' 元'; }
+function feeWord(n){ return Number(n) > 0 ? money(n) : '免費'; }
+function feeLine(c){
+  if (!Number(c.adultFee) && !Number(c.childFee)) return '免費參加';
+  return '大人 ' + feeWord(c.adultFee) + '，小孩 ' + feeWord(c.childFee);
+}
+function httpsUrl(s){
+  try { var u = new URL(String(s || '').trim()); return u.protocol === 'https:' ? u.href : ''; } catch(e){ return ''; }
+}
+function imgUrl(s){
+  s = String(s || '').trim();
+  if (!s) return '';
+  if (/^data:image\//i.test(s) || /^blob:/i.test(s)) return s;
+  try { return /^https?:$|^file:$/.test(new URL(s, location.href).protocol) ? s : ''; } catch(e){ return ''; }
+}
+
+/* ---------- 本機記憶（瀏覽器不給存也能用） ---------- */
+var demo = !!(window.API && API.demo);
+var KEY = 'coop.' + (demo ? 'demo.' : '');
+var mem = {};
+function load(k, d){ try { var v = localStorage.getItem(KEY + k); if (v) return JSON.parse(v); } catch(e){} return k in mem ? mem[k] : d; }
+function save(k, v){ mem[k] = v; try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch(e){} }
+function myItems(){ var a = load('regs', []); return Array.isArray(a) ? a.filter(function(x){ return x && x.id && x.token; }) : []; }
+function remember(id, token){
+  save('regs', [{id:id, token:token}].concat(myItems().filter(function(x){ return x.id !== id; })).slice(0, 60));
+}
+
+/* ---------- 資料 ---------- */
+var state = { courses:null, groupName:'鼠牛虎兔龍蛇歡樂營', listAt:0 };
+var listing = null;
+function fetchList(){
+  if (listing) return listing;
+  listing = API.call('list', {}).then(function(d){
+    listing = null;
+    state.courses = d.courses || []; state.listAt = Date.now();
+    if (window.Push) Push.setKey(d.pushKey).then(function(on){ if (on) Push.sync(myItems().slice(0, 30)); paintBells(); });
+    if (d.groupName) { state.groupName = d.groupName; paintName(); }
+    return d;
+  }, function(e){ listing = null; throw e; });
+  return listing;
+}
+function findCourse(id){ return (state.courses || []).filter(function(c){ return c.id === id; })[0]; }
+function nameParts(){ return /^(.{2,8}?)(歡樂營|共學團|共學社|共學)$/.exec(state.groupName); }
+function paintName(){
+  var m = nameParts(), el = $('name');
+  show(el, h('b',{text:m ? m[1] : state.groupName}), m ? h('span',{text:m[2]}) : null);
+  el.setAttribute('aria-label', state.groupName + '，回課程列表');
+}
+/* 招牌：點動物會跳一下 */
+function hero(){
+  var whole = state.groupName === '鼠牛虎兔龍蛇歡樂營';
+  return h('div',{class:'hero'}, h('i',{class:'cloud a'}), h('i',{class:'cloud b'}),
+    h('div',{class:'sign'}, h('div',{class:'four','aria-hidden':'true'}, Zoo.kinds.map(function(k){
+      var z = Zoo.el(k);
+      z.addEventListener('click', function(){ z.classList.remove('hop'); void z.offsetWidth; z.classList.add('hop'); });
+      return h('span',null, z, h('b',{class:'tile',text:Zoo.names[k]}));
+    })), h('img',{class:'logo',src:'logo.png',width:'720',height:'688',alt:state.groupName})),
+    whole ? null : h('p',{class:'plainname',text:state.groupName}));
+}
+/* 每堂課固定配一隻動物，列表、課程頁、報名表都同一隻 */
+function kindOf(id){
+  var i = (state.courses || []).map(function(c){ return c.id; }).indexOf(id);
+  if (i < 0) i = String(id).split('').reduce(function(n,ch){ return n + ch.charCodeAt(0); }, 0);
+  return Zoo.pick(i);
+}
+function party(){
+  var box = h('div',{class:'party','aria-hidden':'true'}), colors = ['#fff','#dc6a4e','#f8df52','#e08e52','#f8c8bb'];
+  for (var i = 0; i < 22; i++) box.appendChild(h('i',{style:'left:' + (i * 4.6 + 1) + '%;background:' + colors[i % 5] + ';animation-delay:' + ((i * 7) % 20) / 10 + 's'}));
+  box.appendChild(Zoo.troupe());
+  return box;
+}
+function setTitle(t){ document.title = t ? t + '｜' + state.groupName : state.groupName; }
+
+/* 一律由團長確認；額滿（left 為 0）仍可報名候補 */
+function canJoin(c){ return c.state === 'open'; }
+function waitOnly(c){ return canJoin(c) && c.left === 0; }
+function joinWord(c){ return waitOnly(c) ? '報名候補' : '報名這堂課'; }
+function stateWord(c){
+  if (waitOnly(c)) return '名額已滿，可以先排候補';
+  if (c.state === 'closed') return '報名已截止';
+  if (c.state === 'ended') return '課程已結束';
+  return '';
+}
+function seats(c){
+  var w = stateWord(c);
+  if (w) return w;
+  if (c.left === null || c.left === undefined) return '';
+  return c.left <= 5 ? '剩 ' + c.left + ' 位' : '';
+}
+
+/* ---------- 照片；沒有照片或讀不到就用大字日期 ---------- */
+function picture(c, href, eager){
+  var x = tpe(c.startAt), url = imgUrl(c.imageUrl);
+  var el = h(href ? 'a' : 'div', {class:'pic', href:href, tabindex:href ? '-1' : null, 'aria-hidden':href ? 'true' : null});
+  function big(){
+    show(el, h('div',{class:'bigdate num','aria-hidden':'true'}, h('b',null, h('em',{text:'上課日'}), x ? x.m + '/' + x.d : '', h('i',{text:x ? '週' + x.w : ''})), Zoo.el(kindOf(c.id))));
+    if (el.parentNode && el.parentNode.classList.contains('withpal')) { var z = el.parentNode.querySelector(':scope>.zoo'); if (z) z.remove(); }
+  }
+  if (!url) { big(); return el; }
+  var img = h('img', {alt:href ? '' : c.title + '的課程照片', loading:eager ? 'eager' : 'lazy', decoding:'async', referrerpolicy:'no-referrer'});
+  if (eager) img.setAttribute('fetchpriority','high');
+  img.addEventListener('error', big);
+  img.src = url;
+  el.appendChild(img);
+  return el;
+}
+
+/* 有照片時，動物從照片下緣探頭 */
+function scene(c, href, eager){
+  var k = kindOf(c.id), p = picture(c, href, eager), photo = !!p.querySelector('img');
+  return h('div',{class:'withpal ' + k}, p, photo ? Zoo.el(k) : null);
+}
+
+/* ---------- 共用狀態畫面 ---------- */
+function loadingView(text){
+  return h('div',{class:'skel','aria-busy':'true'}, Zoo.troupe(), h('p',{role:'status',text:text}));
+}
+function errorView(title, err, retry){
+  return h('section',{class:'state',role:'alert'}, Zoo.el('ox'), h('h1',{text:title}),
+    h('p',{text:((err && err.message) || '連線好像斷了，請確認網路後再試一次').replace(/[。，]?$/, '。')}),
+    h('button',{class:'btn',type:'button',text:'重新讀取',onclick:retry}));
+}
+
+/* ---------- 首頁 ---------- */
+function viewHome(){
+  setTitle('');
+  if (!state.courses) {
+    show(main, loadingView('正在讀取課程…'));
+    return fetchList().then(function(){ if (route.name === 'home') viewHome(); }, function(e){
+      if (route.name === 'home') show(main, errorView('課程讀取失敗', e, function(){ viewHome(); }));
+    });
+  }
+  var list = state.courses;
+  if (!list.length) {
+    show(main, hero(), h('section',{class:'state'}, h('h1',{text:'目前沒有開放的課程'}),
+      h('p',{text:'新課程上架後會出現在這裡。已經報名的課，可以到「我的報名」查看。'}),
+      h('a',{class:'btn quiet',href:'#/mine',text:'看我的報名'})));
+    return;
+  }
+  /* 已經開始的課排到最後，主角留給下一堂 */
+  var now = Date.now(), begun = function(c){ return new Date(c.startAt).getTime() <= now; };
+  list = list.filter(function(c){ return !begun(c); }).concat(list.filter(begun));
+  var c = list[0], href = '#/c/' + encodeURIComponent(c.id), s = seats(c);
+  show(main, hero(),
+    h('section',{class:'lead ' + kindOf(c.id)},
+      scene(c, href, true),
+      h('div',{class:'txt'},
+        h('h1',null, h('a',{href:href,text:c.title})),
+        c.summary ? h('p',{class:'sum',text:c.summary}) : null,
+        whenEl(c),
+        h('p',{class:'facts'}, c.place || null, s ? [c.place ? '，' : '', h('span',{class:'left',text:s})] : null),
+        h('div',{class:'acts'},
+          canJoin(c) ? h('button',{class:'btn',type:'button',text:joinWord(c),onclick:function(){ openForm(c); }}) : null,
+          h('a',{class:canJoin(c) ? 'textlink' : 'btn quiet',href:href,text:'看課程說明'})))),
+    list.length > 1 ? h('ul',{class:'more','aria-label':'接下來的課'}, list.slice(1).map(item)) : null);
+}
+function item(c){
+  var href = '#/c/' + encodeURIComponent(c.id), s = seats(c);
+  return h('li',{class:'item ' + kindOf(c.id)}, scene(c, href),
+    h('div',{class:'txt'}, h('h2',null,h('a',{href:href,text:c.title})), whenEl(c),
+      c.place ? h('p',{class:'facts',text:c.place}) : null,
+      s ? h('p',{class:'left',text:s}) : null));
+}
+
+/* ---------- 課程頁 ---------- */
+function viewCourse(id){
+  var c = findCourse(id);
+  if (!c && !state.courses) {
+    setTitle('');
+    show(main, loadingView('正在讀取課程…'));
+    return fetchList().then(function(){ if (route.name === 'course' && route.id === id) viewCourse(id); }, function(e){
+      if (route.name === 'course' && route.id === id) show(main, errorView('課程讀取失敗', e, function(){ viewCourse(id); }));
+    });
+  }
+  if (!c) {
+    setTitle('找不到這堂課');
+    show(main, h('section',{class:'state'}, Zoo.el('rat'), h('h1',{text:'找不到這堂課'}), h('p',{text:'可能已經結束或下架了。'}), h('a',{class:'btn',href:'#/',text:'看其他課程'})));
+    return;
+  }
+  setTitle(c.title);
+  var a = tpe(c.startAt), b = tpe(c.endAt), sameDay = a && b && a.key === b.key;
+  var time = !a ? '' : clock(a) + (b ? '到' + (sameDay ? '' : dayText(b)) + clock(b) : '');
+  var cap = Number(c.capacity) ? '大人小孩合計 ' + c.capacity + ' 位' : '不限人數';
+  var capNote = stateWord(c) || (c.left === null || c.left === undefined ? '' : '還有 ' + c.left + ' 位');
+  function row(t, v, note){ return v ? h('div',null,h('dt',{text:t}),h('dd',{class:'num'},v,note ? h('small',{text:note}) : null)) : null; }
+  var join = canJoin(c);
+  show(main, h('article',{class:'course'},
+    h('p',{class:'back'}, h('a',{class:'textlink',href:'#/',text:'回課程列表'})),
+    h('div',{class:'body'},
+      scene(c, null, true),
+      h('div',null,
+        h('h1',{tabindex:'-1',text:c.title}),
+        c.summary ? h('p',{class:'sum',text:c.summary}) : null,
+        h('dl',{class:'info'},
+          row('上課日', dayText(a)), row('上課時間', time), row('地點', c.place),
+          row('費用', feeLine(c)),
+          row('名額', cap, capNote),
+          row('錄取', '由團長確認', '結果會寄到你的 Email'),
+          c.payBy && (Number(c.adultFee) || Number(c.childFee)) ? row('付款', '錄取後，' + dateOnly(c.payBy) + '前') : null,
+          c.cancelBy ? row('取消', dateOnly(c.cancelBy) + '前，還沒錄取都可以自行取消', '含當天。錄取後要取消，請通知團長。') : null),
+        c.description ? h('section',{class:'desc'}, h('h2',{text:'課程說明'}), h('p',{text:c.description})) : null)),
+    h('div',{class:'bar',id:'bar'}, h('div',null,
+      h('div',{class:'fees num'}, !Number(c.adultFee) && !Number(c.childFee) ? h('b',{text:'免費參加'}) :
+        [h('span',null,'大人 ',h('b',{text:feeWord(c.adultFee)})), h('span',null,'小孩 ',h('b',{text:feeWord(c.childFee)}))]),
+      h('button',{class:'btn',type:'button',id:'joinBtn',disabled:!join,text:join ? joinWord(c) : stateWord(c),onclick:function(){ openForm(c); }})))));
+}
+
+/* ---------- 彈窗共用 ---------- */
+var busy = false;
+function topBar(id, text, dlg){
+  return h('div',{class:'top'}, h('h2',{id:id,tabindex:'-1',text:text}),
+    h('button',{class:'x',type:'button','aria-label':'關閉',onclick:function(){ if (!busy) dlg.close(); }}, icon('M6 6l12 12M18 6L6 18')));
+}
+['dlgForm','dlgDone','dlgAsk'].forEach(function(id){
+  var d = $(id), downOnBackdrop = false;
+  d.addEventListener('cancel', function(e){ if (busy) e.preventDefault(); });
+  d.addEventListener('mousedown', function(e){ downOnBackdrop = e.target === d; });
+  d.addEventListener('click', function(e){ if (e.target === d && downOnBackdrop && !busy) d.close(); downOnBackdrop = false; });
+  d.addEventListener('close', function(){ giveFocusBack(d); });
+});
+function openDialog(d, opener, focusEl){
+  d._opener = opener || document.activeElement;
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  if (focusEl) focusEl.focus({preventScroll:true});
+}
+function giveFocusBack(d){
+  if (document.querySelector('dialog[open]')) return;
+  var o = d._opener;
+  if (!o || !o.isConnected || o === document.body) o = $('joinBtn') || main.querySelector('.lead .btn') || main;
+  o.focus({preventScroll:true});
+}
+
+/* ---------- 報名表 ---------- */
+var drafts = {};
+var PEOPLE_MAX = 20;
+function newId(){
+  try { if (crypto.randomUUID) return crypto.randomUUID(); var a = crypto.getRandomValues(new Uint32Array(4)); return [].map.call(a,function(n){return n.toString(36);}).join(''); }
+  catch(e){ return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+}
+function openForm(c){
+  var dlg = $('dlgForm'), opener = document.activeElement;
+  var who = load('contact', {}) || {};
+  var v = drafts[c.id] || (drafts[c.id] = { adults:1, children:1, name:who.name || '', phone:who.phone || '', email:who.email || '', note:'', requestId:newId() });
+
+  var totalEl = h('b',{class:'num'}), countEl = h('span');
+  var peopleErr = h('p',{class:'error',id:'e-people',hidden:true});
+  var steps = {};
+  var crew = h('div',{class:'crew','aria-hidden':'true'}), shown = {a:0, k:0};
+  function drawCrew(){ // 先讓出位子再加，超過 12 隻就寫人數
+    var a = v.adults, k = v.children, first = Zoo.kinds.indexOf(kindOf(c.id));
+    if (a + k === 0) { show(crew, h('p',{text:'這次誰要來？'})); }
+    else if (a + k > 12) { show(crew, Zoo.el(Zoo.pick(first)), h('p',{text:'哇，一共 ' + (a + k) + ' 位'})); }
+    else {
+      var list = [], i;
+      for (i = 0; i < a; i++) list.push(Zoo.el(Zoo.pick(first + i), i >= shown.a ? 'new' : ''));
+      for (i = 0; i < k; i++) list.push(Zoo.el(Zoo.pick(first + 1 + i), 'kid' + (i >= shown.k ? ' new' : '')));
+      show(crew, list);
+    }
+    shown = {a:a, k:k};
+  }
+  function sync(){
+    drawCrew();
+    ['adults','children'].forEach(function(k){
+      var s = steps[k];
+      s.val.textContent = v[k]; s.val.setAttribute('aria-valuenow', v[k]); s.val.setAttribute('aria-valuetext', v[k] + ' 位');
+      s.minus.setAttribute('aria-disabled', v[k] <= 0); s.plus.setAttribute('aria-disabled', v[k] >= PEOPLE_MAX);
+    });
+    totalEl.textContent = money(v.adults * c.adultFee + v.children * c.childFee);
+    countEl.textContent = '合計 ' + v.adults + ' 大 ' + v.children + ' 小';
+  }
+  function setN(k, n){
+    n = Math.max(0, Math.min(PEOPLE_MAX, n));
+    setErr('people', '');
+    if (n === v[k]) return;
+    v[k] = n; sync();
+    say(countEl.textContent + '，' + totalEl.textContent);
+  }
+  function stepper(k, label, fee){
+    var s = steps[k] = {};
+    s.minus = h('button',{type:'button','aria-label':label + '減一位',onclick:function(){ setN(k, v[k]-1); }}, icon('M5 12h14'));
+    s.plus = h('button',{type:'button','aria-label':label + '加一位',onclick:function(){ setN(k, v[k]+1); }}, icon('M5 12h14M12 5v14'));
+    s.val = h('div',{role:'spinbutton',tabindex:'0',class:'num','aria-label':label + '人數','aria-valuemin':'0','aria-valuemax':String(PEOPLE_MAX),'aria-describedby':'e-people',
+      onkeydown:function(e){
+        var n = {ArrowUp:v[k]+1, ArrowRight:v[k]+1, ArrowDown:v[k]-1, ArrowLeft:v[k]-1, Home:0, End:PEOPLE_MAX}[e.key];
+        if (n === undefined && /^\d$/.test(e.key)) n = +e.key;
+        if (n === undefined) return;
+        e.preventDefault(); setN(k, n);
+      }});
+    return h('div',{class:'step'}, h('div',{class:'lab'}, h('b',{text:label}), h('span',{class:'num',text:Number(fee) ? '每位 ' + money(fee) : '免費'})),
+      h('div',{class:'ctl',role:'group','aria-label':label}, s.minus, s.val, s.plus));
+  }
+  var inputs = {}, errs = {people:peopleErr};
+  function setErr(k, msg){
+    errs[k].textContent = msg; errs[k].hidden = !msg;
+    var t = k === 'people' ? steps.adults.val : inputs[k];
+    if (msg) t.setAttribute('aria-invalid','true'); else t.removeAttribute('aria-invalid');
+  }
+  function field(k, label, attrs, hint, optional){
+    var id = 'f-' + k, el = h(k === 'note' ? 'textarea' : 'input', attrs);
+    el.id = id; el.name = k; el.value = v[k];
+    el.setAttribute('aria-describedby', (hint ? 'h-' + k + ' ' : '') + 'e-' + k);
+    if (!optional) el.setAttribute('aria-required','true');
+    el.addEventListener('input', function(){ v[k] = el.value; if (!errs[k].hidden) setErr(k, ''); });
+    inputs[k] = el; errs[k] = h('p',{class:'error',id:'e-' + k,hidden:true});
+    return h('div',{class:'field'}, h('label',{for:id}, label, optional ? h('span',{class:'opt',text:'（選填）'}) : null),
+      el, hint ? h('p',{class:'hint',id:'h-' + k,text:hint}) : null, errs[k]);
+  }
+  var formErr = h('p',{class:'formerr',role:'alert',tabindex:'-1',hidden:true});
+  var sendBtn = h('button',{class:'btn',type:'submit',text:'送出報名'});
+  var form = h('form',{novalidate:true},
+    h('div',{class:'steps'}, stepper('adults','大人',c.adultFee), stepper('children','小孩',c.childFee), peopleErr), crew,
+    field('name','姓名',{type:'text',autocomplete:'name',maxlength:'40'}),
+    field('phone','電話',{type:'tel',autocomplete:'tel',inputmode:'tel',maxlength:'20'}),
+    field('email','Email',{type:'email',autocomplete:'email',inputmode:'email',autocapitalize:'off',spellcheck:'false',maxlength:'120'},'請填 Gmail：錄取通知會寄到這裡，課程也會自動排進你的 Google 行事曆。'),
+    field('note','備註',{rows:'3',maxlength:'500'},'例如小孩年齡、過敏或需要協助的地方。',true),
+    formErr,
+    h('div',{class:'send'}, h('div',{class:'sum'}, countEl, totalEl), sendBtn));
+
+  function check(){
+    var bad = [];
+    function need(k, msg){ setErr(k, msg); if (msg) bad.push(k); }
+    need('people', v.adults + v.children < 1 ? '請至少選一位大人或小孩。' : '');
+    need('name', v.name.trim() ? '' : '請填寫姓名。');
+    var digits = v.phone.replace(/\D/g,'');
+    need('phone', !v.phone.trim() ? '請填寫電話。' : /^[\d\s()+\-#]+$/.test(v.phone.trim()) && digits.length >= 8 && digits.length <= 16 ? '' : '電話格式不對，例如 0912-345-678。');
+    need('email', !v.email.trim() ? '請填寫 Email。' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()) ? '' : 'Email 格式不對，例如 name@gmail.com。');
+    return bad;
+  }
+  function focusField(k){
+    var el = k === 'people' ? steps.adults.val : inputs[k];
+    el.focus({preventScroll:true});
+    (k === 'people' ? el.closest('.steps') : el.closest('.field')).scrollIntoView({block:'center'});
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (busy) return;
+    formErr.hidden = true;
+    var bad = check();
+    if (bad.length) { focusField(bad[0]); return; }
+    busy = true; sendBtn.setAttribute('aria-busy','true'); sendBtn.textContent = '正在送出…'; say('正在送出報名');
+    API.call('register', { courseId:c.id, name:v.name.trim(), phone:v.phone.trim(), email:v.email.trim(), adults:v.adults, children:v.children, note:v.note.trim(), requestId:v.requestId })
+      .then(function(d){
+        idle();
+        remember(d.registration.id, d.registration.token);
+        save('contact', {name:v.name.trim(), phone:v.phone.trim(), email:v.email.trim()});
+        delete drafts[c.id];
+        if (window.Push) Push.sync([{id:d.registration.id, token:d.registration.token}]);
+        openDone(d, c, dlg._opener);
+        refreshQuietly();
+      }, function(err){
+        idle();
+        var code = err && err.code, unsure = !code || code === 'timeout' || code === 'network' || code === 'server';
+        if (!unsure) v.requestId = newId();   /* 伺服器明確拒絕才換編號；連線中斷保留，避免重複報名 */
+        if (code === 'duplicate') { setErr('email', err.message); focusField('email'); return; }
+        var msg = (err && err.message) || '連線中斷，不確定有沒有送出。';
+        var at = code === 'invalid' ? (/姓名/.test(msg) ? 'name' : /電話/.test(msg) ? 'phone' : /Email/i.test(msg) ? 'email' : /備註/.test(msg) ? 'note' : /人數|一位/.test(msg) ? 'people' : '') : '';
+        if (at) { setErr(at, msg); focusField(at); return; }
+        if (code === 'closed' || code === 'not_found') refreshQuietly();
+        formErr.textContent = unsure ? msg.replace(/[。，]?$/, '。') + '填好的內容都還在，可以再按一次「送出報名」，不會重複報名。' : msg;
+        formErr.hidden = false; formErr.scrollIntoView({block:'center'}); formErr.focus({preventScroll:true});
+      });
+    function idle(){ busy = false; sendBtn.removeAttribute('aria-busy'); sendBtn.textContent = '送出報名'; }
+  });
+
+  show(dlg, h('div',{class:'sheet'}, topBar('formTitle','報名', dlg),
+    h('p',{class:'about'}, h('b',{text:c.title}), h('span',{class:'num',text:'上課 ' + startText(c)}),
+      waitOnly(c) ? h('span',{style:'display:block',text:'名額已滿，可以先排候補。'}) : null),
+    form));
+  sync();
+  openDialog(dlg, opener, $('formTitle'));
+}
+function refreshQuietly(){
+  fetchList().then(function(){
+    var y = scrollY, held = main.contains(document.activeElement) && document.activeElement !== main;
+    if (route.name === 'course' && findCourse(route.id)) viewCourse(route.id);
+    else if (route.name === 'home') viewHome();
+    scrollTo({top:y,behavior:'instant'});
+    if (held) ($('joinBtn') || main.querySelector('.lead .btn') || main).focus({preventScroll:true});
+  }, function(){});
+}
+
+/* ---------- 費用、付款、取消日 ---------- */
+function until(c, contact, can, r){
+  if (r && r.status === 'accepted') return h('p',{class:'until'}, r.cancelAskedAt ? '已經通知團長你想取消，等團長回覆。' : '已經錄取了，要取消請通知團長。');
+  if (!c.cancelBy) return null;
+  if (can === false || today() > c.cancelBy) return h('p',{class:'until'}, '已過自行取消的日期。要取消請聯絡團長' + (contact ? '：' + contact : '。'));
+  return h('p',{class:'until num'}, h('span',{class:'nb',text:dateOnly(c.cancelBy) + '前'}), h('wbr'), h('span',{class:'nb',text:'可以自行取消，含當天'}), h('small',{text:'錄取後要取消，請通知團長'}));
+}
+function costs(r, bigTotal){
+  function row(name, fee, n){ return n > 0 ? h('div',{class:'row'}, h('dt',{text:name + ' ' + (Number(fee) ? money(fee) : '免費') + ' × ' + n}), h('dd',{text:money(fee * n)})) : null; }
+  var num = Number(r.total || 0).toLocaleString('en-US');
+  return h('dl',{class:'sumup num'}, row('大人', r.adultFee, r.adults), row('小孩', r.childFee, r.children),
+    h('div',{class:'row total'}, h('dt',{text:'合計'}), bigTotal ? h('dd',null,num,h('small',{text:'元'})) : h('dd',{text:num + ' 元'})));
+}
+function copyButton(text, acctEl){
+  var btn = h('button',{class:'btn quiet',type:'button',text:'複製帳號'}), timer;
+  var clean = /^[\d\s-]+$/.test(text) ? text.replace(/\D/g,'') : text;
+  function ok(){ btn.textContent = '已複製'; say('帳號已複製'); clearTimeout(timer); timer = setTimeout(function(){ btn.textContent = '複製帳號'; }, 2200); }
+  function byHand(){
+    var host = btn.closest('dialog') || document.body, t = h('textarea',{readonly:true,'aria-hidden':'true',style:'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px'}), done = false;
+    t.value = clean; host.appendChild(t); t.focus({preventScroll:true}); t.select(); t.setSelectionRange(0, clean.length);
+    try { done = document.execCommand('copy'); } catch(e){}
+    t.remove(); btn.focus({preventScroll:true});
+    if (done) return ok();
+    var g = getSelection(), r = document.createRange(); r.selectNodeContents(acctEl); g.removeAllRanges(); g.addRange(r);
+    btn.textContent = '請長按帳號複製'; say('沒辦法自動複製，請長按帳號複製');
+  }
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(clean).then(ok, byHand); else byHand();
+  });
+  return btn;
+}
+function payBox(p){
+  var link = httpsUrl(p.linePayUrl), qr = imgUrl(p.linePayQr), acct = p.bankAccount ? h('p',{class:'acct num',text:p.bankAccount}) : null;
+  if (!acct && !link && !qr && !p.note && !p.payBy) return h('p',{class:'plain',text:'付款方式請直接問團長。'});
+  var fig = qr ? h('figure',null, h('img',{alt:'LINE Pay 收款碼',referrerpolicy:'no-referrer'}), h('figcaption',{text:'或用 LINE 掃這個收款碼'})) : null;
+  if (fig) { fig.firstChild.addEventListener('error', function(){ fig.remove(); }); fig.firstChild.src = qr; }
+  return h('section',{class:'pay'}, h('h3',{text:'付款方式'}),
+    p.payBy ? h('p',{class:'payby num',text:(today() > p.payBy ? '付款期限是 ' + dateOnly(p.payBy) + '，還沒付的話請盡快' : '請在 ' + dateOnly(p.payBy) + '前付款')}) : null,
+    acct ? h('div',{class:'bank'}, h('p',{text:[p.bankName, p.bankCode ? '（' + p.bankCode + '）' : ''].join('')}), acct, p.bankHolder ? h('p',{text:'戶名 ' + p.bankHolder}) : null) : null,
+    acct || link ? h('div',{class:'btns'}, acct ? copyButton(p.bankAccount, acct) : null,
+      link ? h('a',{class:'btn',href:link,target:'_blank',rel:'noopener',text:'開啟 LINE Pay'}) : null) : null,
+    fig, p.note ? h('p',{class:'note',text:p.note}) : null);
+}
+function calendarUrl(c){
+  function z(s){ return new Date(s).toISOString().replace(/[-:]|\.\d{3}/g,''); }
+  try {
+    var end = c.endAt || new Date(new Date(c.startAt).getTime() + 36e5).toISOString();
+    return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action:'TEMPLATE', text:c.title, dates:z(c.startAt) + '/' + z(end), details:c.summary || '', location:c.place || '', ctz:'Asia/Taipei' });
+  } catch(e){ return ''; }
+}
+function calendarLink(c){
+  var u = calendarUrl(c);
+  return u ? h('a',{class:'btn quiet',href:u,target:'_blank',rel:'noopener',text:'加入 Google 行事曆'}) : null;
+}
+
+/* ---------- 報名成功（還沒錄取，不談付款、不加行事曆） ---------- */
+function openDone(d, course, opener){
+  var dlg = $('dlgDone'), r = d.registration, c = d.course || course;
+  show(dlg, h('div',{class:'sheet'}, topBar('doneTitle','報名成功', dlg), party(),
+    h('div',{class:'done'},
+      h('div',{class:'say'}, h('p',{text:'已收到你的報名，請等團長確認錄取。'}), h('p',{text:'結果會寄到 ' + r.email + '。'}), courseLine(c)),
+      until(c, d.contact, d.canCancel, r),
+      costs(r, true),
+      Number(r.total) > 0 ? h('p',{text:'現在還不用付款，錄取後會寄付款方式給你。'}) : null,
+      d.warning ? h('p',{class:'hint',text:d.warning}) : null,
+      bell(),
+      h('div',{class:'acts'}, h('button',{class:'btn',type:'button',text:'知道了',onclick:function(){ dlg.close(); }}),
+        h('button',{class:'textlink',type:'button',style:'justify-content:center',text:'看我的報名',onclick:function(){ dlg.close(); location.hash = '#/mine'; }})))));
+  openDialog(dlg, opener, $('doneTitle'));
+  $('dlgForm').close();
+  say('報名成功');
+}
+function courseLine(c){ return h('p',{class:'about',style:'margin-top:10px'}, h('b',{text:c.title}), h('span',{class:'num',text:'上課 ' + startText(c)})); }
+
+/* ---------- 錄取了：團長寄出付款通知後才看得到 ---------- */
+function notified(r){ return r.status === 'accepted' && !!r.notifiedAt; }
+function openAdmitted(x, opener){
+  var dlg = $('dlgDone'), r = x.registration, c = x.course, due = Number(r.total) > 0;
+  show(dlg, h('div',{class:'sheet'}, topBar('doneTitle','錄取了', dlg), party(),
+    h('div',{class:'done'},
+      h('div',{class:'say'}, h('p',{text:!due ? '這堂課不用付費，我們課堂見。' : r.paid ? '團長已收到你的付款，我們課堂見。' : '位子幫你留好了，請用下面的方式付款。'}), courseLine(c)),
+      costs(r, true),
+      due && !r.paid ? payBox(Object.assign({payBy:c.payBy}, x.payment || {})) : null,
+      until(c, x.contact, x.canCancel, r),
+      h('div',{class:'acts'}, calendarLink(c)))));
+  openDialog(dlg, opener, $('doneTitle'));
+}
+/* 第一次看到錄取通知時自動打開，之後由「看付款方式」再開 */
+function popAdmitted(rows, firstId){
+  if (document.querySelector('dialog[open]')) return;
+  var seen = load('seen', []); if (!Array.isArray(seen)) seen = [];
+  var fresh = rows.filter(function(x){ var r = x.registration; return notified(r) && !r.paid && seen.indexOf(r.id) < 0 && new Date(x.course.endAt).getTime() > Date.now(); });
+  var x = fresh.filter(function(x){ return x.registration.id === firstId; })[0] || fresh[0];
+  if (!x) return;
+  save('seen', [x.registration.id].concat(seen).slice(0, 60));
+  openAdmitted(x, document.querySelector('[data-pay="' + CSS.escape(x.registration.id) + '"]') || main);
+}
+
+/* 手機通知：依手機狀況給對的下一步 */
+function bell(){ var b = h('div',{class:'bell','data-bell':'1'}); paintBell(b); return b; }
+function paintBells(){ [].forEach.call(document.querySelectorAll('[data-bell]'), paintBell); }
+function paintBell(b){
+  var st = window.Push ? Push.state() : 'none', items = myItems().slice(0, 30);
+  b.hidden = st === 'none' || !items.length;
+  if (b.hidden) return show(b);
+  if (st === 'on') return show(b, h('p',{text:'手機通知已開啟，錄取、付款和上課前都會提醒你。'}));
+  if (st === 'denied') return show(b, h('p',{text:'手機通知被關掉了。想收到提醒，請到手機設定打開這個網站的通知。'}));
+  if (st === 'browser') return show(b, h('p',{text:'想收到手機通知，請點選單，用 Safari 或 Chrome 打開這個網頁。'}));
+  if (st === 'install') return show(b, h('p',{text:'iPhone 要先加到手機桌面，再從大鵝圖示打開，就能開啟手機通知。'}), h('button',{class:'btn quiet',type:'button','data-install':'1',text:'加到手機桌面'}));
+  var btn = h('button',{class:'btn',type:'button',text:'開啟手機通知'}), note = h('p',{role:'status',text:'錄取、付款和上課前，手機會直接提醒你。'});
+  btn.addEventListener('click', function(){
+    if (btn.getAttribute('aria-busy')) return;
+    btn.setAttribute('aria-busy','true'); btn.textContent = '開啟中…';
+    Push.enable(items).then(function(){ paintBells(); say('手機通知已開啟'); }, function(e){
+      btn.removeAttribute('aria-busy'); btn.textContent = '開啟手機通知';
+      note.textContent = (e && /[\u4e00-\u9fff]/.test(e.message) && e.message) || '這支手機暫時開不了通知，還是會寄 Email 給你。';
+    });
+  });
+  show(b, note, btn);
+}
+
+/* 找回我的報名：換手機，或 iPhone 從桌面圖示打開時用 */
+function openFind(){
+  var dlg = $('dlgAsk'), email = (load('contact', {}) || {}).email || '', step = 'email';
+  var input = h('input',{id:'f-find'}), label = h('label',{for:'f-find'}), err = h('p',{class:'error',role:'alert',hidden:true}), hint = h('p',{class:'hint'});
+  var btn = h('button',{class:'btn',type:'submit'});
+  function paint(){
+    var e = step === 'email';
+    label.textContent = e ? '報名時填的 Email' : '6 位數驗證碼';
+    input.type = e ? 'email' : 'text'; input.inputMode = e ? 'email' : 'numeric'; input.autocomplete = e ? 'email' : 'one-time-code'; input.maxLength = e ? 120 : 6;
+    input.value = e ? email : ''; btn.textContent = e ? '寄驗證碼給我' : '找回報名';
+    hint.textContent = e ? '會寄一組驗證碼到這個信箱。' : '如果 ' + email + ' 有報名，一分鐘內會收到驗證碼。' + (demo ? '示範模式請填 123456。' : '');
+    err.hidden = true;
+  }
+  var form = h('form',{novalidate:true}, h('div',{class:'field'}, label, input, hint, err), btn);
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault(); if (busy) return;
+    var v = input.value.trim();
+    if (step === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : !/^\d{6}$/.test(v)) { err.textContent = step === 'email' ? 'Email 格式不對。' : '請填 6 位數字。'; err.hidden = false; input.focus(); return; }
+    busy = true; btn.setAttribute('aria-busy','true');
+    (step === 'email' ? API.call('mineCode', {email:v}) : API.call('mineLogin', {email:email, code:v})).then(function(d){
+      busy = false; btn.removeAttribute('aria-busy');
+      if (step === 'email') { email = v; step = 'code'; paint(); input.focus(); return; }
+      (d.items || []).forEach(function(x){ remember(x.id, x.token); });
+      if (window.Push) Push.sync(myItems().slice(0, 30));
+      dlg.close(); viewMine('找到 ' + (d.items || []).length + ' 筆報名。');
+    }, function(e){ busy = false; btn.removeAttribute('aria-busy'); err.textContent = e.message; err.hidden = false; input.focus(); });
+  });
+  show(dlg, h('div',{class:'sheet'}, topBar('askTitle','找回我的報名', dlg), form));
+  paint(); openDialog(dlg, document.activeElement, input);
+}
+function findButton(){ return h('button',{class:'textlink',type:'button',text:'找回我的報名',onclick:openFind}); }
+
+/* 網頁開著或切回來時，每分鐘看一次有沒有新錄取，有就跳出來 */
+var watching = false, watchedAt = 0;
+function waiting(){
+  var seen = load('seen', []); if (!Array.isArray(seen)) seen = [];
+  return myItems().filter(function(x){ return seen.indexOf(x.id) < 0; });
+}
+function watch(force){
+  if (watching || document.hidden || document.querySelector('dialog[open]')) return;
+  if (!force && Date.now() - watchedAt < 55000) return;
+  var items = waiting(); if (!items.length) return;
+  watching = true; watchedAt = Date.now();
+  API.call('mine', {items:items}).then(function(d){ watching = false; popAdmitted(d.items || []); }, function(){ watching = false; });
+}
+setInterval(watch, 60000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) watch(demo); });
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e){ if (e.data && e.data.type === 'open-mine') { if (location.hash === '#/mine') go(false); else location.hash = '#/mine'; } });
+addEventListener('pageshow', function(e){ if (e.persisted) watch(true); });
+
+/* ---------- 我的報名 ---------- */
+var mineSeq = 0;
+function viewMine(note, firstId){
+  var seq = ++mineSeq, items = myItems();
+  setTitle('我的報名');
+  function here(){ return route.name === 'mine' && seq === mineSeq; }
+  if (!items.length) return show(main, emptyMine());
+  show(main, h('section',{class:'mine'}, h('h1',{text:'我的報名'}), h('p',{role:'status',class:'facts',text:'正在讀取你的報名…'})));
+  return API.call('mine', {items:items}).then(function(d){
+    if (!here()) return;
+    var rows = d.items || [];
+    if (!rows.length) return show(main, emptyMine());
+    var now = Date.now();
+    function rank(x){ return x.registration.status === 'cancelled' || x.registration.status === 'declined' ? 2 : new Date(x.course.endAt).getTime() < now ? 1 : 0; }
+    rows.sort(function(a,b){ return rank(a) - rank(b) || (new Date(a.course.startAt) - new Date(b.course.startAt)) * (rank(a) ? -1 : 1); });
+    show(main, h('section',{class:'mine'}, h('h1',{tabindex:'-1',text:'我的報名'}), h('p',{class:'toast',role:'status',text:note || ''}), bell(), h('div',{class:'list'}, rows.map(regCard)), h('p',{style:'margin-top:18px'}, findButton())));
+    if (!note) popAdmitted(rows, firstId);
+  }, function(e){ if (here()) show(main, errorView('報名資料讀取失敗', e, function(){ viewMine('', firstId); })); });
+}
+function emptyMine(){
+  return h('section',{class:'state'}, Zoo.el('rabbit'), h('h1',{text:'這裡還沒有報名'}),
+    h('p',{text:'報名後會列在這裡。換了手機或剛加到桌面的話，可以用 Email 找回來。'}), h('a',{class:'btn',href:'#/',text:'看課程'}), h('div',{style:'margin-top:14px'}, findButton()));
+}
+function regCard(x){
+  var r = x.registration, c = x.course, s = r.status, ended = new Date(c.endAt).getTime() < Date.now();
+  var live = (s === 'pending' || s === 'accepted');
+  var word = s === 'accepted' ? (r.paid ? '已錄取，已付款' : !notified(r) && Number(r.total) > 0 ? '已錄取，付款方式會再寄給你' : '已錄取') : s === 'pending' ? '等團長確認' : s === 'declined' ? '這次沒有錄取' : '已取消';
+  if (r.cancelAskedAt && s === 'accepted') word = '想取消，等團長回覆';
+  if (ended && live) word = s === 'accepted' ? '課程已結束' : '課程已結束，未確認錄取';
+  return h('article',{class:'reg ' + (live && !ended ? kindOf(c.id) : 'off')},
+    h('p',{class:'status ' + (ended || s === 'cancelled' ? 'gone' : s === 'pending' ? 'wait' : s === 'declined' ? 'no' : ''),text:word}),
+    h('h2',null, findCourse(c.id) ? h('a',{href:'#/c/' + encodeURIComponent(c.id),text:c.title}) : c.title),
+    whenEl(c), c.place ? h('p',{class:'facts',text:c.place}) : null,
+    live ? costs(r) : h('p',{class:'facts num',text:r.adults + ' 大 ' + r.children + ' 小'}),
+    s === 'pending' && !ended && Number(r.total) > 0 ? h('p',{class:'plain facts',text:'錄取後會寄付款方式給你。'}) : null,
+    live && !ended ? until(c, x.contact, x.canCancel, r) : null,
+    live && !ended ? h('div',{class:'acts'},
+      notified(r) && !r.paid && Number(r.total) > 0 ? h('button',{class:'btn','data-pay':r.id,type:'button',text:'看付款方式',onclick:function(){ openAdmitted(x); }}) : null,
+      s === 'accepted' ? calendarLink(c) : null,
+      x.canCancel ? h('button',{class:'btn danger',type:'button',text:'取消報名',onclick:function(){ askCancel(x, false); }}) : null,
+      x.canRequestCancel ? h('button',{class:'btn danger',type:'button',text:'通知團長要取消',onclick:function(){ askCancel(x, true); }}) : null) : null);
+}
+/* ask：已錄取，只能通知團長，由團長決定 */
+function askCancel(x, ask){
+  var word = ask ? '通知團長' : '確定取消報名';
+  var why = h('textarea',{id:'f-why',rows:'2',maxlength:'200'});
+  var dlg = $('dlgAsk'), r = x.registration, err = h('p',{class:'formerr',role:'alert',hidden:true});
+  var keep = h('button',{class:'btn quiet',type:'button',text:'先保留',onclick:function(){ if (!busy) dlg.close(); }});
+  var yes = h('button',{class:'btn danger',type:'button',text:word,onclick:function(){
+    if (busy) return;
+    busy = true; err.hidden = true; yes.setAttribute('aria-busy','true'); yes.textContent = ask ? '正在通知…' : '正在取消…';
+    API.call(ask ? 'requestCancel' : 'cancel', {id:r.id, token:r.token || tokenOf(r.id), reason:ask ? why.value.trim() : undefined}).then(function(){
+      busy = false; dlg._opener = main; dlg.close();
+      viewMine(ask ? '已經通知團長你想取消「' + x.course.title + '」，等團長回覆。' : '「' + x.course.title + '」已經取消。');
+      fetchList().catch(function(){});
+    }, function(e){
+      busy = false; yes.removeAttribute('aria-busy'); yes.textContent = word;
+      err.textContent = (e && e.message) || (ask ? '沒有通知成功，請再試一次。' : '沒有取消成功，請再試一次。'); err.hidden = false;
+    });
+  }});
+  show(dlg, h('div',{class:'sheet ask'}, topBar('askTitle', ask ? '通知團長要取消' : '要取消報名嗎？', dlg),
+    h('p',null, x.course.title, h('br'), h('span',{class:'num',text:startText(x.course) + '，' + r.adults + ' 大 ' + r.children + ' 小'}), h('br'), ask ? '已經錄取了，要等團長同意才算取消。' + (r.paid ? '已付的費用，團長會再跟你確認。' : '') : '取消後想再參加，需要重新報名。'),
+    ask ? h('div',{class:'field',style:'margin-bottom:18px'}, h('label',{for:'f-why'}, '想跟團長說的話', h('span',{class:'opt',text:'（選填）'})), why) : null,
+    err, h('div',{class:'acts'}, yes, keep)));
+  openDialog(dlg, document.activeElement, keep);
+}
+function tokenOf(id){ var f = myItems().filter(function(x){ return x.id === id; })[0]; return f ? f.token : ''; }
+
+/* ---------- 路由 ---------- */
+var route = {name:''}, homeY = 0;
+addEventListener('scroll', function(){ if (route.name === 'home' && state.courses) homeY = scrollY; }, {passive:true});
+function parse(){
+  var s = location.hash.replace(/^#\/?/, ''), m;
+  if ((m = /^r\/([^.]+)\.(.+)$/.exec(s))) {
+    try { remember(decodeURIComponent(m[1]), decodeURIComponent(m[2])); } catch(e){}
+    var opened = ''; try { opened = decodeURIComponent(m[1]); } catch(e){}
+    history.replaceState(null, '', '#/mine');   /* 憑證不留在網址列 */
+    return {name:'mine', id:opened};
+  }
+  if ((m = /^c\/(.+)$/.exec(s))) { try { return {name:'course', id:decodeURIComponent(m[1])}; } catch(e){} }
+  if (s === 'mine') return {name:'mine'};
+  return {name:'home'};
+}
+function go(first){
+  if (!first) ['dlgForm','dlgDone','dlgAsk'].forEach(function(i){ if ($(i).open) { $(i)._opener = main; $(i).close(); } });
+  var backY = homeY;
+  route = parse();
+  document.body.classList.toggle('home', route.name === 'home');
+  if (route.name === 'mine') $('navMine').setAttribute('aria-current','page'); else $('navMine').removeAttribute('aria-current');
+  document.documentElement.style.setProperty('--bar', route.name === 'course' ? '76px' : '0px');
+  if (route.name === 'course') viewCourse(route.id);
+  else if (route.name === 'mine') { viewMine('', route.id); if (!state.courses) fetchList().catch(function(){}); }
+  else viewHome();
+  if (route.name !== 'mine') watch(first);
+  scrollTo({top:route.name === 'home' && !first ? backY : 0, behavior:'instant'});
+  if (!first) main.focus({preventScroll:true});
+}
+$('skip').addEventListener('click', function(e){ e.preventDefault(); main.focus(); });
+if (!window.API) {
+  show(main, errorView('頁面沒有載入完整', {message:'請重新整理一次。'}, function(){ location.reload(); }));
+  return;
+}
+$('demo').hidden = !demo;
+if (window.Tutorial) { $('tutBtn').hidden = false; $('tutBtn').addEventListener('click', function(){ Tutorial.open('parent'); }); }
+if (window.Install) Install.welcome();
+addEventListener('hashchange', function(){ go(false); });
+go(true);
+})();
+</script>
+</body>
+</html>

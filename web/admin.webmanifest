@@ -1,0 +1,29 @@
+{
+ "name": "歡樂營團長後台",
+ "short_name": "歡樂營後台",
+ "id": "./admin.html",
+ "start_url": "admin.html",
+ "scope": "./",
+ "display": "standalone",
+ "lang": "zh-Hant-TW",
+ "background_color": "#a9dbf8",
+ "theme_color": "#a9dbf8",
+ "icons": [
+  {
+   "src": "icons/admin-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/admin-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/admin-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
