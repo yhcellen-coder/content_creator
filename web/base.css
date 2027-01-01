@@ -7,6 +7,7 @@
   --honey:#fbe98f; --honey-ink:#3a2c24; --clay:#b23c24; --clay-wash:#fbdcd2;
   --sky:#a9dbf8; --sun:#f8df52; --grass:#9ccf78; --grass-deep:#7cb558; --pink:#f8c8bb; --red:#dc6a4e; --blue:#6fbff2;
   --rat:#bfe4fa; --ox:#fbe98f; --tiger:#fbcf9f; --rabbit:#f8c8bb; --dragon:#c9ebbd; --snake:#dfd3f6;
+  --tag:0px; /* Netlify 免費方案右下角標誌佔的高度，只在正式網站留 */
   --edge:3px solid var(--ink); /* 貼紙感的粗線框 */
   --hand:'Chiron GoRound TC','Chiron GoRound TC Variable','Huninn','Arial Rounded MT Bold','PingFang TC','Microsoft JhengHei',sans-serif;
   --body:var(--hand);

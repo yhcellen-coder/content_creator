@@ -124,7 +124,7 @@ main{display:block;max-width:1200px;margin:0 auto;padding:0 var(--gut) var(--s5)
 .desc{margin-top:36px;max-width:34em}
 .desc h2{font-size:22px;margin-bottom:10px}
 .desc p{text-wrap:pretty;white-space:pre-line;line-height:1.95}
-.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--sheet);border-top:var(--edge);padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom))}
+.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--sheet);border-top:var(--edge);padding:12px var(--gut) calc(12px + var(--tag) + env(safe-area-inset-bottom))}
 .bar>div{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .fees{display:grid;flex:none;white-space:nowrap;line-height:1.6;min-width:0}
 .fees b{font-weight:700;font-size:18px}
@@ -134,7 +134,7 @@ main{display:block;max-width:1200px;margin:0 auto;padding:0 var(--gut) var(--s5)
 .getapp h2{font-size:24px}.getapp p{margin-bottom:4px;line-height:1.6}
 @media (max-width:560px){.getapp{margin-inline:var(--gut)}}
 @media (min-width:480px){.getapp{grid-template-columns:1fr 1fr}.getapp h2,.getapp p{grid-column:1/-1}}
-.copy{padding:0 var(--gut) calc(22px + var(--bar) + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:13px;line-height:1.6}
+.copy{padding:0 var(--gut) calc(22px + var(--bar) + var(--tag) + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:13px;line-height:1.6}
 body:not(.home) .getapp{display:none}
 /* 狀態畫面 */
 .state{padding:var(--s4) 0;max-width:26em;margin:0 auto;text-align:center}

@@ -2,6 +2,8 @@
 var API = (function () {
   'use strict';
   var cfg = window.COOP_CONFIG || {};
+  // 免費方案的標誌固定在右下角，底部按鈕要讓出位置
+  if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.style.setProperty('--tag', '58px');
   var url = String(cfg.API_URL || '').trim();
   var api = { demo: !url, demoMails: [], call: call };
 
